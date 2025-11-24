@@ -8,6 +8,7 @@ const api: AxiosInstance = axios.create({
   timeout: parseInt(import.meta.env.VITE_JAMES_API_TIMEOUT || "30000"),
   headers: {
     "Content-Type": "application/json",
+    Authorization: `Bearer ${localStorage.getItem("james_auth_token") || ""}`,
   },
 });
 

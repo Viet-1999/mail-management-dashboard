@@ -9,7 +9,13 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "generate:jwt-keys": "node scripts/generate-jwt-keys.js",
+    "configure:webadmin": "bash scripts/configure-webadmin.sh",
+    "configure:webadmin:win": "scripts\\configure-webadmin.bat",
+    "token-service": "node server/token-service.js",
+    "dev:all": "concurrently \"npm run token-service\" \"npm run dev\"",
+    "start": "node server/token-service.js"
   },
   "dependencies": {
     "axios": "^1.6.2",
@@ -17,6 +23,7 @@
     "cors": "^2.8.5",
     "date-fns": "^2.30.0",
     "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
     "lucide-react": "^0.294.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
@@ -36,6 +43,7 @@
     "eslint": "^8.55.0",
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.5",
+    "jose": "^6.1.1",
     "postcss": "^8.4.32",
     "tailwindcss": "^3.3.6",
     "typescript": "^5.2.2",

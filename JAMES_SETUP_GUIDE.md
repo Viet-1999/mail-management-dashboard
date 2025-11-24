@@ -96,12 +96,134 @@ docker exec james-server james-cli adddomain example.com
 docker exec james-server james-cli adduser admin@example.com password123
 ```
 
-## Step 6: Configure Dashboard
+## Step 6: Generate JWT Keys (Optional but Recommended for Production)
+
+For production deployments, enable JWT authentication for secure API access:
+
+### Using OpenSSL (if installed):
+
+```bash
+# Generate private key
+openssl ecparam -name prime256v1 -genkey -noout -out jwt.private.pem
+
+# Generate public key
+openssl ec -in jwt.private.pem -pubout -out jwt.public.pem
+```
+
+### Using Node.js (alternative):
+
+```bash
+npm run generate:jwt-keys
+```
+
+**Security Notes:**
+- Keep `jwt.private.pem` secure and never commit it to version control
+- The private key is used to sign JWTs on the server
+- The public key is used to verify JWTs on the client
+- Keys are already added to `.gitignore` to prevent accidental commits
+
+## Step 7: Configure WebAdmin (webadmin.properties)
+
+The `webadmin.properties` file configures the James WebAdmin interface. This repository includes a template at `config/webadmin.properties`.
+
+**Quick Configuration (Automated):**
+
+Use the helper script to automatically configure webadmin.properties:
+
+```bash
+# Windows
+npm run configure:webadmin:win
+
+# Linux/Mac/Git Bash
+npm run configure:webadmin
+
+# Or manually specify config directory for binary installation
+npm run configure:webadmin:win C:\james-server\conf
+```
+
+**Manual Configuration (Advanced):**
+
+For manual configuration, follow the instructions below:
+
+### For Docker Setup (Recommended):
+
+The `docker-compose.yml` is already configured to mount the config directory and JWT keys:
+
+```yaml
+volumes:
+  - ./config:/root/conf  # Mount local config directory
+  - ./jwt.public.pem:/root/conf/jwt.public.pem:ro  # Mount JWT public key
+```
+
+**To enable JWT authentication, edit `config/webadmin.properties`:**
+
+```properties
+# Enable JWT authentication
+jwt.enable=true
+
+# Point to your public key (already mounted in Docker)
+jwt.publickeypem.url=file:///root/conf/jwt.public.pem
+
+# Configure CORS to allow your dashboard
+cors.enabled=true
+cors.allowedOrigins=http://localhost:3000,http://localhost:5173
+```
+
+### For Binary Installation:
+
+1. Navigate to your James server directory:
+   ```bash
+   cd C:\james-server\conf
+   ```
+
+2. Create or edit `webadmin.properties`:
+
+```properties
+# Enable WebAdmin
+enabled=true
+port=8000
+host=0.0.0.0
+
+# Enable JWT authentication
+jwt.enable=true
+
+# Point to your JWT public key (use absolute path)
+jwt.publickeypem.url=file:///C:/path/to/mail-management-dashboard/jwt.public.pem
+
+# Configure CORS
+cors.enabled=true
+cors.allowedOrigins=http://localhost:3000,http://localhost:5173
+```
+
+3. **Important**: Use absolute file paths for `jwt.publickeypem.url`
+   - Windows: `file:///C:/path/to/file.pem`
+   - Linux/Mac: `file:///absolute/path/to/file.pem`
+
+4. Restart the James server to apply changes:
+   ```bash
+   # Binary installation
+   cd C:\james-server\bin
+   james.bat stop
+   james.bat start
+   
+   # Docker
+   docker restart james-server
+   ```
+
+### JWT Configuration Options:
+
+- **`jwt.enable`**: `true` to enable JWT authentication, `false` to disable
+- **`jwt.publickeypem.url`**: File URL to the JWT public key (must be PEM format)
+- **`cors.enabled`**: Enable CORS for cross-origin requests
+- **`cors.allowedOrigins`**: Comma-separated list of allowed origins
+
+## Step 8: Configure Dashboard
 
 Update your dashboard's environment configuration:
 
 ```env
 VITE_JAMES_API_URL=http://localhost:8000
+VITE_JWT_ENABLED=true
 ```
 
 ## Troubleshooting

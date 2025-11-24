@@ -1,18 +1,19 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
-import { useAuthStore } from '@/stores/authStore';
-import { Layout } from '@/components/layout/Layout';
-import { LoginPage } from '@/pages/LoginPage';
-import { DashboardPage } from '@/pages/DashboardPage';
-import { HealthPage } from '@/pages/HealthPage';
-import { UsersPage } from '@/pages/UsersPage';
-import { TestPage } from '@/pages/TestPage';
-import { MailboxesPage } from '@/pages/MailboxesPage';
-import { QuotasPage } from '@/pages/QuotasPage';
-import { TasksPage } from '@/pages/TasksPage';
-import { ServerPage } from '@/pages/ServerPage';
-import { MailQueuesPage } from '@/pages/MailQueuesPage';
-import { MailRepositoriesPage } from '@/pages/MailRepositoriesPage';
-import { AddressMappingsPage } from '@/pages/AddressMappingsPage';
+import { Routes, Route, Navigate } from "react-router-dom";
+import { useAuthStore } from "@/stores/authStore";
+import { Layout } from "@/components/layout/Layout";
+import { LoginPage } from "@/pages/LoginPage";
+import { DashboardPage } from "@/pages/DashboardPage";
+import { HealthPage } from "@/pages/HealthPage";
+import { UsersPage } from "@/pages/UsersPage";
+import { DomainsPage } from "@/pages/DomainsPage";
+import { TestPage } from "@/pages/TestPage";
+import { MailboxesPage } from "@/pages/MailboxesPage";
+import { QuotasPage } from "@/pages/QuotasPage";
+import { TasksPage } from "@/pages/TasksPage";
+import { ServerPage } from "@/pages/ServerPage";
+import { MailQueuesPage } from "@/pages/MailQueuesPage";
+import { MailRepositoriesPage } from "@/pages/MailRepositoriesPage";
+import { AddressMappingsPage } from "@/pages/AddressMappingsPage";
 
 function App() {
   const { isAuthenticated } = useAuthStore();
@@ -33,7 +34,7 @@ function App() {
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/health" element={<HealthPage />} />
         <Route path="/users" element={<UsersPage />} />
-        <Route path="/domains" element={<TestPage />} />
+        <Route path="/domains" element={<DomainsPage />} />
         <Route path="/mailboxes" element={<MailboxesPage />} />
         <Route path="/quotas" element={<QuotasPage />} />
         <Route path="/tasks" element={<TasksPage />} />

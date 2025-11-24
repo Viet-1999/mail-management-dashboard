@@ -24,8 +24,13 @@ export function LoginPage() {
     try {
       setError('');
       await login(data.username, data.password);
+      // Navigation will be handled by the auth guard/redirect
     } catch (err) {
-      setError('Invalid credentials. Please try again.');
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Invalid credentials. Please try again.'
+      );
     }
   };
 

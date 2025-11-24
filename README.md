@@ -56,16 +56,38 @@ cd mail-management-dashboard
 npm install
 ```
 
-3. Create environment configuration:
+3. Generate JWT keys (for production JWT authentication):
+
+```bash
+npm run generate:jwt-keys
+```
+
+**Note**: This creates ES256 (P-256) keys compatible with OpenSSL:
+- `jwt.private.pem` - Keep secure, never commit to version control
+- `jwt.public.pem` - Used for JWT verification
+
+4. Configure WebAdmin (if using Docker with JWT):
+
+The `config/webadmin.properties` file is already set up. For JWT authentication:
+
+```bash
+# Edit the webadmin.properties to enable JWT
+# Set jwt.enable=true and configure the public key path
+```
+
+**For detailed WebAdmin configuration, see [JAMES_SETUP_GUIDE.md](JAMES_SETUP_GUIDE.md#step-7-configure-webadmin-webadminproperties)**
+
+5. Create environment configuration:
 
 ```bash
 cp .env.example .env
 ```
 
-4. Configure your James WebAdmin API URL in `.env`:
+6. Configure your James WebAdmin API URL in `.env`:
 
 ```env
 VITE_JAMES_API_URL=http://your-james-server:8000
+VITE_JWT_ENABLED=true
 ```
 
 ## Development

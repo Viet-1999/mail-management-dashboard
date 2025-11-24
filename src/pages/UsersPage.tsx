@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Plus, Search, Users, Trash2, RefreshCw, Pencil } from "lucide-react";
+import { Plus, Search, Users, Trash2, RefreshCw } from "lucide-react";
 import { users, domains } from "@/services/api";
 import { User, Domain } from "@/types";
 import toast from "react-hot-toast";
@@ -104,14 +104,6 @@ export function UsersPage() {
           >
             <Plus className="h-4 w-4 mr-2" />
             Add User
-          </button>
-          <button className="btn btn-danger">
-            <Trash2 className="h-4 w-4 mr-2" />
-            Delete User
-          </button>
-          <button className="btn btn-secondary">
-            <Pencil className="h-4 w-4 mr-2" />
-            Update User
           </button>
           <button
             onClick={loadUsers}

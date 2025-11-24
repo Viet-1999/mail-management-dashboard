@@ -6,8 +6,6 @@ import {
   ArrowRight,
   Users,
   Regex,
-  Trash2,
-  Edit,
 } from "lucide-react";
 
 export function AddressMappingsPage() {
@@ -27,14 +25,6 @@ export function AddressMappingsPage() {
         <button className="btn btn-primary">
           <Plus className="h-4 w-4 mr-2" />
           Add Mapping
-        </button>
-        <button className="btn btn-danger">
-          <Trash2 className="h-4 w-4 mr-2" />
-          Delete Mapping
-        </button>
-        <button className="btn btn-secondary">
-          <Edit className="h-4 w-4 mr-2" />
-          Update Mapping
         </button>
       </div>
 

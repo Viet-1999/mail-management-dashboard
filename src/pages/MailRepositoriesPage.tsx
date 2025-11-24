@@ -1,4 +1,4 @@
-import { Archive, Plus, Folder, HardDrive, Trash2, Edit } from "lucide-react";
+import { Archive, Plus, Folder, HardDrive } from "lucide-react";
 
 export function MailRepositoriesPage() {
   return (
@@ -15,14 +15,6 @@ export function MailRepositoriesPage() {
         <button className="btn btn-primary">
           <Plus className="h-4 w-4 mr-2" />
           Add Repository
-        </button>
-        <button className="btn btn-danger">
-          <Trash2 className="h-4 w-4 mr-2" />
-          Delete Repository
-        </button>
-        <button className="btn btn-secondary">
-          <Edit className="h-4 w-4 mr-2" />
-          Update Repository
         </button>
       </div>
 

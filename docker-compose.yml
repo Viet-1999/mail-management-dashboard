@@ -1,22 +1,22 @@
-version: "3.8"
-
 services:
   james:
     image: apache/james:latest
     container_name: james-server
     ports:
-      - "25:25" # SMTP
-      - "465:465" # SMTPS
-      - "587:587" # SMTP submission
-      - "110:110" # POP3
-      - "143:143" # IMAP
+      - "2525:25" # SMTP (mapped to 2525 to avoid conflict)
+      - "1465:465" # SMTPS (mapped to 1465 to avoid conflict)
+      - "1587:587" # SMTP submission (mapped to 1587 to avoid conflict)
+      - "1110:110" # POP3 (mapped to 1110 to avoid conflict)
+      - "1143:143" # IMAP (mapped to 1143 to avoid conflict)
       - "993:993" # IMAPS
       - "995:995" # POP3S
-      - "8000:8000" # WebAdmin
+      - "8000:8000" # WebAdmin (no conflict)
     environment:
       - JAMES_SERVER_HOSTNAME=localhost
     volumes:
       - james-data:/var/lib/james
+      - ./config:/root/conf  # Mount local config directory
+      - ./jwt.public.pem:/root/conf/jwt.public.pem:ro  # Mount JWT public key (read-only)
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/healthcheck"]
